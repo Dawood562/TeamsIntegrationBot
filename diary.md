@@ -11,9 +11,13 @@ Looked into what a project plan is and what it should include.
 Started creating a Gantt chart to effectively timetable my work on this project.
 
 ## Sunday 06/10/2024
-**1602 - 1802**
+**1602 - 1800**
 Continued creating Gantt chart.
 
 ## Monday 07/10/2024
 **1130-1220**
 Had a meeting with supervisor. Drafted some of the Project Plan Abstract.
+
+## Tuesday 08/10/2024
+**1640-1800, 2124-2200**
+Completed timeline, continued abstract, began risks and mitigations.
