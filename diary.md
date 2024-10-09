@@ -21,3 +21,7 @@ Had a meeting with supervisor. Drafted some of the Project Plan Abstract.
 ## Tuesday 08/10/2024
 **1640-1800, 2124-2200**
 Completed timeline, continued abstract, began risks and mitigations.
+
+## Wednesday 09/10/2024
+**1200-1240**
+Finished draft of project plan. Little bits of abstract need to be completed, need a few more risks and mitigations.
