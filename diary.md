@@ -25,3 +25,7 @@ Completed timeline, continued abstract, began risks and mitigations.
 ## Wednesday 09/10/2024
 **1200-1240**
 Finished draft of project plan. Little bits of abstract need to be completed, need a few more risks and mitigations.
+
+## Thursday 10/10/2024
+**1202-1225**
+Worked some more on the abstract, did some research into security services.
