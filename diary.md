@@ -29,3 +29,7 @@ Finished draft of project plan. Little bits of abstract need to be completed, ne
 ## Thursday 10/10/2024
 **1202-1225**
 Worked some more on the abstract, did some research into security services.
+
+## Friday 11/10/2024
+**1100-1120**
+Finished and submitted Project Plan.
