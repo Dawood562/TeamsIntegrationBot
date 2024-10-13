@@ -1,5 +1,5 @@
 # Diary
-Some description that needs to be written
+This is a log of what I have done regarding this project, including time spent day-to-day by estimating the beginning and end times of my work.
 
 ## Week 2
 | Date | Times | Description |
