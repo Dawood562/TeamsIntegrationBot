@@ -1,9 +1,10 @@
 # Diary
 This is a log of what I have done regarding this project, including time spent day-to-day by estimating the beginning and end times of my work.
 
-## Week 4
-| Date | Times | Description |
-| ---- | ----- | ----------- |
+## Week 5
+| Date                    | Times                              | Description                                                                                                                                               |
+| ----------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Wednesday<br>23/10/2024 | **1320 - 1440**<br>**2255 - 2307** | Began creating a Microsoft Azure app for Teams (on a personal account as my university account has no access, I have contacted IT Service Desk and EPMS). |
 
 ## Week 3
 | Date                    | Times                              | Description                                                                                                          |
