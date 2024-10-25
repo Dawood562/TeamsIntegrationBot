@@ -4,6 +4,7 @@ This is a log of what I have done regarding this project, including time spent d
 ## Week 5
 | Date                    | Times                              | Description                                                                                                                                               |
 | ----------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Friday<br>25/10/2024    | **1813-1849**                      | Set up Microsoft Teams Business account so I can create/own/be an administrator of a team and add apps to test.                                           |
 | Wednesday<br>23/10/2024 | **1320 - 1440**<br>**2255 - 2307** | Began creating a Microsoft Azure app for Teams (on a personal account as my university account has no access, I have contacted IT Service Desk and EPMS). |
 
 ## Week 3
