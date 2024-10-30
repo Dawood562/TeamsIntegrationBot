@@ -1,11 +1,16 @@
 # Diary
 This is a log of what I have done regarding this project, including time spent day-to-day by estimating the beginning and end times of my work.
 
+## Week 6
+| Date                    | Times           | Description                                                                                                                                                     |
+| ----------------------- | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Wednesday<br>30/10/2024 | **1500 - 1615** | Completed [the Microsoft tutorial](https://learn.microsoft.com/en-us/microsoftteams/platform/sbs-teams-conversation-bot) on creating a Microsoft Teams chatbot. |
+
 ## Week 5
 | Date                    | Times                              | Description                                                                                                                                                                                                                                         |
 | ----------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Saturday<br>26/10/2024  | **0903-1030**                      | Finished account setup. Watched [a Microsoft tutorial](https://www.youtube.com/watch?v=3skgtkJ1McQ) on how to make a command bot. Useful for structure, however it uses Java/Typescript instead of Python. I have possibly found a better tutorial. |
-| Friday<br>25/10/2024    | **1813-1849**                      | Set up Microsoft Teams Business account so I can create/own/be an administrator of a team and add apps to test.                                                                                                                                     |
+| Saturday<br>26/10/2024  | **0903 - 1030**                      | Finished account setup. Watched [a Microsoft tutorial](https://www.youtube.com/watch?v=3skgtkJ1McQ) on how to make a command bot. Useful for structure, however it uses Java/Typescript instead of Python. I have possibly found a better tutorial. |
+| Friday<br>25/10/2024    | **1813 - 1849**                      | Set up Microsoft Teams Business account so I can create/own/be an administrator of a team and add apps to test.                                                                                                                                     |
 | Wednesday<br>23/10/2024 | **1320 - 1440**<br>**2255 - 2307** | Began creating a Microsoft Azure app for Teams (on a personal account as my university account has no access, I have contacted IT Service Desk and EPMS).                                                                                           |
 
 ## Week 3
