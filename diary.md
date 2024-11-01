@@ -2,9 +2,10 @@
 This is a log of what I have done regarding this project, including time spent day-to-day by estimating the beginning and end times of my work.
 
 ## Week 6
-| Date                    | Times           | Description                                                                                                                                                     |
-| ----------------------- | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wednesday<br>30/10/2024 | **1500 - 1615** | Completed [the Microsoft tutorial](https://learn.microsoft.com/en-us/microsoftteams/platform/sbs-teams-conversation-bot) on creating a Microsoft Teams chatbot. |
+| Date                    | Times           | Description                                                                                                                                                                                                                                                                                                                        |
+| ----------------------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Friday<br>01/11/2024    | **1203 - 1225** | Copied files from given Microsoft templates folder, which is where I was testing some changes. Figured out how the URL in bot settings needs to be set up. Will need to look into using a consistent URL to port-forward to, as dev tunnels will generate a new URL every time which means extra time to change settings in Azure. |
+| Wednesday<br>30/10/2024 | **1500 - 1615** | Completed [the Microsoft tutorial](https://learn.microsoft.com/en-us/microsoftteams/platform/sbs-teams-conversation-bot) on creating a Microsoft Teams chatbot.                                                                                                                                                                    |
 
 ## Week 5
 | Date                    | Times                              | Description                                                                                                                                                                                                                                         |
