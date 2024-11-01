@@ -9,7 +9,7 @@ Productivity tools such as MS Teams and Slack have made it easier to integrate a
 ## Early Deliverables
 1. A report describing current approaches to integrate apps into MS Teams and Slack ❌
 2. A report with an overview of possible security services to integrate in the chatbot (VirusTotal, etc.) ⏱️
-3. A proof of concept app for either MS Teams and Slack (following the tutorials would be enough) ❌
+3. A proof of concept app for either MS Teams and Slack (following the tutorials would be enough) ⏱️
 
 ## Final Deliverables
 1. A chatbot that allows users to access the functionality of a specific API via MS Teams or Slack (the bot may include a setup phase were API keys need to be provided) ❌
