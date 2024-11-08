@@ -4,6 +4,7 @@ This is a log of what I have done regarding this project, including time spent d
 ## Week 7
 | Date                    | Times           | Description                                                                                                    |
 | ----------------------- | --------------- | -------------------------------------------------------------------------------------------------------------- |
+| Friday<br>08/11/2024    | **1534 - 1625** | Created bibliography style for report, began drafting introduction.                                            |
 | Tuesday<br>05/11/2024   | **1700 - 1800** | Downloaded LaTeX report template, filled in project specification information, spent time understanding LaTeX. |
 
 ## Week 6
