@@ -1,6 +1,11 @@
 # Diary
 This is a log of what I have done regarding this project, including time spent day-to-day by estimating the beginning and end times of my work.
 
+## Week 8
+| Date                    | Times           | Description                                                                                               |
+| ----------------------- | --------------- | --------------------------------------------------------------------------------------------------------- |
+| Wednesday<br>13/11/2024 | **1200 - 1350** | Report: Created sequence diagram, researched into MS Reverse Proxy Service and Teams/Azure communications |
+
 ## Week 7
 | Date                    | Times           | Description                                                                                                    |
 | ----------------------- | --------------- | -------------------------------------------------------------------------------------------------------------- |
