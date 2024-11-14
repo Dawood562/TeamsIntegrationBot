@@ -4,6 +4,7 @@ This is a log of what I have done regarding this project, including time spent d
 ## Week 8
 | Date                    | Times           | Description                                                                                               |
 | ----------------------- | --------------- | --------------------------------------------------------------------------------------------------------- |
+| Thursday<br>14/11/2024  | **1234 - 1350** | Report: Configuration section.                                                                            |
 | Wednesday<br>13/11/2024 | **1200 - 1350** | Report: Created sequence diagram, researched into MS Reverse Proxy Service and Teams/Azure communications |
 
 ## Week 7
