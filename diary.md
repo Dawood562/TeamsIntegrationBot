@@ -1,6 +1,14 @@
 # Diary
 This is a log of what I have done regarding this project, including time spent day-to-day by estimating the beginning and end times of my work.
 
+## Week 10
+| Date                    | Times           | Description                                                                                                        |
+| ----------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Monday<br>25/11/2024    | **1230 - 1250**<br>**1430 - 1515** | Met with project supervisor. Discussed next steps. Drafting section talking about architecture. |
+
+## Week 9
+Laptop out of commission :(
+
 ## Week 8
 | Date                    | Times           | Description                                                                                               |
 | ----------------------- | --------------- | --------------------------------------------------------------------------------------------------------- |
