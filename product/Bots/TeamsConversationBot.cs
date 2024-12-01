@@ -423,7 +423,7 @@ namespace Microsoft.BotBuilderSamples.Bots
                 Text = $"<at>{XmlConvert.EncodeName(turnContext.Activity.From.Name)}</at>",
             };
 
-            var replyActivity = MessageFactory.Text($"Hello {mention.Text}.");
+            var replyActivity = MessageFactory.Text($"Hello {mention.Text}, this is MentionActivityAsync!");
             replyActivity.Entities = new List<Entity> { mention };
 
             await turnContext.SendActivityAsync(replyActivity, cancellationToken);
