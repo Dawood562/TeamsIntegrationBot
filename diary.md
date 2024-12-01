@@ -2,11 +2,11 @@
 This is a log of what I have done regarding this project, including time spent day-to-day by estimating the beginning and end times of my work.
 
 ## Week 10
-| Date                    | Times                              | Description                                                                                     |
-| ----------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Sunday<br>01/12/2024    | **1000 - 1103**                    | Reworked logical and sequence diagram to contain information missing from each.                 |
-| Saturday<br>30/11/2024  | **1327 - 1408**                    | Created logical diagram, wrote description of components.                                       |
-| Monday<br>25/11/2024    | **1230 - 1250**<br>**1430 - 1515** | Met with project supervisor. Discussed next steps. Drafting section talking about architecture. |
+| Date                    | Times                              | Description                                                                                                              |
+| ----------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Sunday<br>01/12/2024    | **1000 - 1103**<br>**2118 - 2302** | Reworked logical and sequence diagram to contain information missing from each. Finished MS Teams section of Approaches. |
+| Saturday<br>30/11/2024  | **1327 - 1408**                    | Created logical diagram, wrote description of components.                                                                |
+| Monday<br>25/11/2024    | **1230 - 1250**<br>**1430 - 1515** | Met with project supervisor. Discussed next steps. Drafting section talking about architecture.                          |
 
 ## Week 9
 Laptop out of commission :(
