@@ -1,6 +1,11 @@
 # Diary
 This is a log of what I have done regarding this project, including time spent day-to-day by estimating the beginning and end times of my work.
 
+## Week 11
+| Date                    | Times           | Description             |
+| ----------------------- | --------------- | ----------------------- |
+| Wednesday<br>04/12/2024 | **1600 - 1950** | Worked on presentation. |
+
 ## Week 10
 | Date                    | Times                              | Description                                                                                                              |
 | ----------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
