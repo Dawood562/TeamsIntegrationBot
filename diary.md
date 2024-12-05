@@ -2,9 +2,10 @@
 This is a log of what I have done regarding this project, including time spent day-to-day by estimating the beginning and end times of my work.
 
 ## Week 11
-| Date                    | Times           | Description             |
-| ----------------------- | --------------- | ----------------------- |
-| Wednesday<br>04/12/2024 | **1600 - 1950** | Worked on presentation. |
+| Date                    | Times                              | Description                                                                            |
+| ----------------------- | ---------------------------------- | -------------------------------------------------------------------------------------- |
+| Thursday<br>05/12/2024  | **1030 - 1055**<br>**2002 - 2150** | Supervisor meeting. Discussed interim report and presentation. Worked on presentation. |
+| Wednesday<br>04/12/2024 | **1600 - 1950**                    | Worked on presentation.                                                                |
 
 ## Week 10
 | Date                    | Times                              | Description                                                                                                              |
