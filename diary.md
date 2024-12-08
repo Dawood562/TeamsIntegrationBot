@@ -4,6 +4,7 @@ This is a log of what I have done regarding this project, including time spent d
 ## Week 11
 | Date                    | Times                              | Description                                                                            |
 | ----------------------- | ---------------------------------- | -------------------------------------------------------------------------------------- |
+| Sunday<br>08/12/2024    | **1218 - 1309**<br>**1650 - 1730** | Worked on presentation and interim report.                                             |
 | Thursday<br>05/12/2024  | **1030 - 1055**<br>**2002 - 2150** | Supervisor meeting. Discussed interim report and presentation. Worked on presentation. |
 | Wednesday<br>04/12/2024 | **1600 - 1950**                    | Worked on presentation.                                                                |
 
