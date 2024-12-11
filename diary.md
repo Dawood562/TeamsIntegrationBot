@@ -2,9 +2,10 @@
 This is a log of what I have done regarding this project, including time spent day-to-day by estimating the beginning and end times of my work.
 
 ## Week 12
-| Date                 | Times           | Description     |
-| -------------------- | --------------- | --------------- |
-| Monday<br>09/12/2024 | **1420 - 1600** | Interim report. |
+| Date                    | Times           | Description     |
+| ----------------------- | --------------- | --------------- |
+| Wednesday<br>11/12/2024 | **1750 - 1840** | Interim report. |
+| Monday<br>09/12/2024    | **1420 - 1600** | Interim report. |
 
 ## Week 11
 | Date                    | Times                              | Description                                                                            |
