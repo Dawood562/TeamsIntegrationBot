@@ -2,10 +2,11 @@
 This is a log of what I have done regarding this project, including time spent day-to-day by estimating the beginning and end times of my work.
 
 ## Week 12
-| Date                    | Times           | Description     |
-| ----------------------- | --------------- | --------------- |
-| Wednesday<br>11/12/2024 | **1750 - 1840** | Interim report. |
-| Monday<br>09/12/2024    | **1420 - 1600** | Interim report. |
+| Date                    | Times                              | Description                                                    |
+| ----------------------- | ---------------------------------- | -------------------------------------------------------------- |
+| Friday<br>13/12/2024    | **0930 - 1140**<br>**1310 - 1510** | Finalised interim report and uploaded video. Updated README.md |
+| Wednesday<br>11/12/2024 | **1750 - 1840**                    | Interim report.                                                |
+| Monday<br>09/12/2024    | **1420 - 1600**                    | Interim report.                                                |
 
 ## Week 11
 | Date                    | Times                              | Description                                                                            |

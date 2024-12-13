@@ -1,0 +1,14 @@
+User->Teams Cloud:[1] Message to bot
+Teams Cloud->Teams Cloud:[2] Check recipient type (Result: App)
+Teams Cloud->Azure:[3] Get bot messaging endpoint
+Azure->Azure:[4] Check config
+Azure->Teams Cloud:[5] URL (endpoint)
+Teams Cloud->MS Reverse Proxy Service:[6] REST
+MS Reverse Proxy Service->Host Device:[7] REST (reverse proxied)
+Host Device->Host Device:[8] Intent recognition
+Host Device->Cloudflare API:[9] REST API request
+Cloudflare API->Cloudflare API:[10] Perform action
+Cloudflare API->Host Device:[10] Response (body)
+Host Device->MS Reverse Proxy Service:[11] Response (body)
+MS Reverse Proxy Service->Teams Cloud:[12] Response (body)
+Teams Cloud->User:[13] Display message response
