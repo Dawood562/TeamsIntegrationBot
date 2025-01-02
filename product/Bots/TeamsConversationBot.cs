@@ -74,7 +74,7 @@ namespace Microsoft.BotBuilderSamples.Bots
             else if (text.Contains("reset"))
                 await ResetReadUserCount(turnContext, cancellationToken);
             else if (text.Contains("zone"))
-                await ZoneManager.ZoneManager.list(turnContext, cancellationToken);
+                await ZoneManager.ZoneManager.locust(text, turnContext, cancellationToken);
             else
                 await CardActivityAsync(turnContext, false, cancellationToken);
         }
