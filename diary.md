@@ -1,6 +1,12 @@
 # Diary
 This is a log of what I have done regarding this project, including time spent day-to-day by estimating the beginning and end times of my work.
 
+## Week 17
+| Date                  | Times                              | Description                                                         |
+| --------------------- | ---------------------------------- | ------------------------------------------------------------------- |
+| Tuesday<br>14/01/2025 | **0717 - 0801**                    | Fixed chatbot functionality and changed the appearance of messages. |
+| Monday<br>13/01/2025  | **1202 - 1304**<br>**1436 - 1502** | Debugging chatbot because it wasn't working at all.                 |
+
 ## Week 12
 | Date                    | Times                              | Description                                                    |
 | ----------------------- | ---------------------------------- | -------------------------------------------------------------- |
