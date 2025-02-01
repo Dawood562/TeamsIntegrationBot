@@ -1,6 +1,11 @@
 # Diary
 This is a log of what I have done regarding this project, including time spent day-to-day by estimating the beginning and end times of my work.
 
+## Week 19
+| Date                   | Times           | Description                                                      |
+| ---------------------- | --------------- | ---------------------------------------------------------------- |
+| Saturday<br>01/02/2025 | **1203 - 1312** | Refactored code, moving the Listing method into a separate file. |
+
 ## Week 17
 | Date                  | Times                              | Description                                                         |
 | --------------------- | ---------------------------------- | ------------------------------------------------------------------- |
