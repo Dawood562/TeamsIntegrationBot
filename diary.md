@@ -1,6 +1,22 @@
 # Diary
 This is a log of what I have done regarding this project, including time spent day-to-day by estimating the beginning and end times of my work.
 
+## Week 23
+| Date                 | Times                              | Description                                                 |
+| -------------------- | ---------------------------------- | ----------------------------------------------------------- |
+| Monday<br>24/02/2025 | **1135 - 1209**<br>**1732 - 1800** | Fixed and implemented Adaptive Card. Began expanding on it. |
+
+## Week 22
+| Date                    | Times           | Description                                                      |
+| ----------------------- | --------------- | ---------------------------------------------------------------- |
+| Sunday<br>23/02/2025    | **0857 - 1002** | Diagnosing further issues. |
+| Wednesday<br>19/02/2025 | **1245 - 1413** | Diagnosing issue with implementing Adaptive Cards. |
+
+## Week 21
+| Date                   | Times           | Description                                                                                               |
+| ---------------------- | --------------- | --------------------------------------------------------------------------------------------------------- |
+| Thursday<br>13/02/2025 | **1514 - 1625** | Getting familiar with Microsoft's Adaptive Card framework. Created a template for existing functionality. |
+
 ## Week 19
 | Date                   | Times           | Description                                                      |
 | ---------------------- | --------------- | ---------------------------------------------------------------- |
