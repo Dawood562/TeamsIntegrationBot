@@ -24,19 +24,29 @@ using System.Collections;
 namespace ZoneManager {
     public class ZoneManager {
 
+        /// <summary>
+        /// Handles queries related to zones.
+        /// </summary>
+        /// <param name="input"></param>
+        /// <param name="turnContext"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
         public static async Task locust(String input, ITurnContext<IMessageActivity> turnContext, CancellationToken cancellationToken) {
             if (input.Contains("list"))
                 await list(turnContext, cancellationToken);
-            else if (input.Contains("two"))
-                await list2(turnContext, cancellationToken);
             else if (input.Contains("info"))
-                await info(input.Substring("zone info".Length), turnContext, cancellationToken);
+                await info(input.Substring("zone info".Length+1), turnContext, cancellationToken);
             else
                 await turnContext.SendActivityAsync("An unknown exception occured.");
         }
 
-
-        public static async Task list2(ITurnContext<IMessageActivity> turnContext, CancellationToken cancellationToken)
+        /// <summary>
+        /// Returns the zones owned by a user.
+        /// </summary>
+        /// <param name="turnContext"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        public static async Task list(ITurnContext<IMessageActivity> turnContext, CancellationToken cancellationToken)
         {
             ZoneListResponse result = null;
             // Get environment auth token
@@ -58,9 +68,8 @@ namespace ZoneManager {
                         // Read the response content
                         var responseData = await response.Content.ReadAsStringAsync();
 
-                        // product = await response.Content.ReadAsAsync<Product>();
                         // Deserialize JSON response into a predefined class to be able to access the information
-                        result = JsonConvert.DeserializeObject<ZoneListResponse>(responseData); //new System.Text.Json.JsonSerializerOptions{PropertyNameCaseInsensitive = true}
+                        result = JsonConvert.DeserializeObject<ZoneListResponse>(responseData);
                     }
                     // If the request failed (i.e. HTTP code 3xx, 4xx, 5xx)
                     else
@@ -101,21 +110,19 @@ namespace ZoneManager {
             }
         }
 
-        public static async Task info(String input, ITurnContext<IMessageActivity> turnContext, CancellationToken cancellationToken)
-        {
-
-        }
         /// <summary>
-        /// Returns the zones owned by a user.
+        /// Returns information about a specific "zone" owned by a user
         /// </summary>
+        /// <param name="zoneID"></param>
         /// <param name="turnContext"></param>
         /// <param name="cancellationToken"></param>
         /// <returns></returns>
-        
-        public static async Task list(ITurnContext<IMessageActivity> turnContext, CancellationToken cancellationToken)
+        public static async Task info(String zoneID, ITurnContext<IMessageActivity> turnContext, CancellationToken cancellationToken)
         {
-            string url = "https://api.cloudflare.com/client/v4/zones";
+            string url = "https://api.cloudflare.com/client/v4/zones/"+zoneID;
+            Console.WriteLine(url);
             string authorizationToken = Environment.GetEnvironmentVariable("SchisToken_Cloudflare");
+            ZoneInfoResponse result = null;
             using (HttpClient client = new HttpClient())
             {
                 try
@@ -130,14 +137,25 @@ namespace ZoneManager {
                         // Read the response content
                         var responseData = await response.Content.ReadAsStringAsync();
 
-                        // product = await response.Content.ReadAsAsync<Product>();
                         // Deserialize JSON response into a predefined class to be able to access the information
-                        ZoneListResponse? result = JsonConvert.DeserializeObject<ZoneListResponse>(responseData); //new System.Text.Json.JsonSerializerOptions{PropertyNameCaseInsensitive = true}
-                        
-                        // Formulate a response
-                        string reply = result.ResultInfo.Count.ToString() + " result found:\n\n**URL:** " + result.Result[0].Name + " (" + result.Result[0].Status + ") (" + result.Result[0].Paused + ")\n\n**Created on:** " + result.Result[0].CreatedOn + "\n\n**Last Modified:** " + result.Result[0].LastModified + "\n\n**Owner:** " + result.Result[0].Account.Name + "\n\n**Plan:** " + result.Result[0].Plan.Name + " (" + result.Result[0].Plan.Currency + string.Format("{0:N2}", result.Result[0].Plan.Price) + ")\n\n**Name Servers:** " + string.Join(", ", result.Result[0].NameServers);
-
-                        // Create Output
+                        result = JsonConvert.DeserializeObject<ZoneInfoResponse>(responseData);
+                    } else {
+                        // Inform user of the error - this is related to Cloudflare so is unlikely to be my fault, and even if it is it will provide me with an adequate description to fix it.
+                        await turnContext.SendActivityAsync(MessageFactory.Text($"Error: \"{response.StatusCode}\" - {response.ReasonPhrase}"), cancellationToken);
+                    }
+                }
+                // If an error occurs, such as if the data format changes and I have not updated my model to match this
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Exception: {ex.Message}");
+                    await turnContext.SendActivityAsync(MessageFactory.Text("An unknown exception occured."), cancellationToken);
+                }
+            }
+            // If a valid response was returned
+            if (result != null) {
+                List<CardAction> buttons = new List<CardAction>() {};
+                Zone zone = result.Result;
+                // Create Output
                         var ZoneList1Template = File.ReadAllText(@".\Resources\ZoneList1Template.json");
 
                         AdaptiveCardTemplate template = new AdaptiveCardTemplate(ZoneList1Template);
@@ -145,34 +163,34 @@ namespace ZoneManager {
                         var prop = new[] {
                             new {
                                 key = "URL",
-                                value = "" + result.Result[0].Name + " (" + result.Result[0].Status + ") (" + (result.Result[0].Paused == "false" ?  "not p" : "p") + "aused)"
+                                value = "" + zone.Name + " (" + zone.Status + ") (" + (zone.Paused == "false" ?  "not p" : "p") + "aused)"
                             },
                             new {
                                 key = "Created on",
-                                value = $"{result.Result[0].CreatedOn.Substring(0, result.Result[0].CreatedOn.IndexOf('T'))} @ {result.Result[0].CreatedOn.Substring(result.Result[0].CreatedOn.IndexOf('T')+1, 8)} (UTC)"
+                                value = $"{zone.CreatedOn.Substring(0, zone.CreatedOn.IndexOf('T'))} @ {zone.CreatedOn.Substring(zone.CreatedOn.IndexOf('T')+1, 8)} (UTC)"
                             },
                             new {
                                 key = "Last Modified",
-                                value = $"{result.Result[0].LastModified.Substring(0, result.Result[0].LastModified.IndexOf('T'))} @ {result.Result[0].LastModified.Substring(result.Result[0].LastModified.IndexOf('T')+1, 8)} (UTC)"
+                                value = $"{zone.LastModified.Substring(0, zone.LastModified.IndexOf('T'))} @ {zone.LastModified.Substring(zone.LastModified.IndexOf('T')+1, 8)} (UTC)"
                             },
                             new {
                                 key = "Owner",
-                                value = result.Result[0].Account.Name
+                                value = zone.Account.Name
                             },
                             new {
                                 key = "Plan",
-                                value = "" + result.Result[0].Plan.Name + " (" + result.Result[0].Plan.Currency + string.Format("{0:N2}", result.Result[0].Plan.Price) +")"
+                                value = "" + zone.Plan.Name + " (" + zone.Plan.Currency + string.Format("{0:N2}", zone.Plan.Price) +")"
                             },
                             new {
                                 key = "Name Servers",
-                                value = string.Join(", ", result.Result[0].NameServers)
+                                value = string.Join(", ", zone.NameServers)
                             }
                         };
                         var replyCard = new {
                             title = "DNS Result",
-                            description = result.Result[0].Name,
+                            description = zone.Name,
                             sender = "https://assets.snow562.com/images/projects/locust.png",
-                            viewUrl = $"https://dash.cloudflare.com/{result.Result[0].Account.Id}/{result.Result[0].Name}",
+                            viewUrl = $"https://dash.cloudflare.com/{zone.Account.Id}/{zone.Name}",
                             properties = prop
                         };
                         string cardJson = template.Expand(replyCard);
@@ -184,21 +202,8 @@ namespace ZoneManager {
 
                         // Send output
                         await turnContext.SendActivityAsync(MessageFactory.Attachment(attach), cancellationToken);
-                    }
-                    // If the request failed (i.e. HTTP code 3xx, 4xx, 5xx)
-                    else
-                    {
-                        // Inform user of the error - this is related to Cloudflare so is unlikely to be my fault, and even if it is it will provide me with an adequate description to fix it.
-                        await turnContext.SendActivityAsync(MessageFactory.Text($"Error: \"{response.StatusCode}\" - {response.ReasonPhrase}"), cancellationToken);
-                    }
-                }
-                // If an error occurs, such as if the data format changes and I have not updated my model to match this
-                catch (Exception ex)
-                {
-                    Console.WriteLine($"Exception: {ex.Message}");
-
-                    await turnContext.SendActivityAsync(MessageFactory.Text("An unknown exception occured."), cancellationToken);
-                }
+            } else {
+                await turnContext.SendActivityAsync(MessageFactory.Text("An unknown exception occured."), cancellationToken);
             }
         }
 
