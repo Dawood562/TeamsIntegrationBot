@@ -52,8 +52,15 @@
     "actions": [
         {
             "type": "Action.OpenUrl",
-            "title": "View",
+            "title": "Open URL",
             "url": "${viewUrl}"
+        },
+        {
+            "type": "Action.Submit",
+            "title": "Settings",
+            "data": {
+                "value": "${settingsMsg}"
+            }
         }
     ],
     "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",

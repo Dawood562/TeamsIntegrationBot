@@ -35,7 +35,9 @@ namespace ZoneManager {
             if (input.Contains("list"))
                 await list(turnContext, cancellationToken);
             else if (input.Contains("info"))
-                await info(input.Substring("zone info".Length+1), turnContext, cancellationToken);
+                await info(input.Substring("zone info ".Length), turnContext, cancellationToken);
+            else if (input.Contains("settings"))
+                await settings(input.Substring(input.IndexOf("settings")+"settings \"".Length, 31), turnContext, cancellationToken);
             else
                 await turnContext.SendActivityAsync("An unknown exception occured.");
         }
@@ -151,61 +153,74 @@ namespace ZoneManager {
                     await turnContext.SendActivityAsync(MessageFactory.Text("An unknown exception occured."), cancellationToken);
                 }
             }
+
             // If a valid response was returned
             if (result != null) {
                 List<CardAction> buttons = new List<CardAction>() {};
                 Zone zone = result.Result;
                 // Create Output
-                        var ZoneList1Template = File.ReadAllText(@".\Resources\ZoneList1Template.json");
+                var ZoneInfoTemplate = File.ReadAllText(@".\Resources\Template_ZoneInfo.json");
 
-                        AdaptiveCardTemplate template = new AdaptiveCardTemplate(ZoneList1Template);
+                AdaptiveCardTemplate template = new AdaptiveCardTemplate(ZoneInfoTemplate);
 
-                        var prop = new[] {
-                            new {
-                                key = "URL",
-                                value = "" + zone.Name + " (" + zone.Status + ") (" + (zone.Paused == "false" ?  "not p" : "p") + "aused)"
-                            },
-                            new {
-                                key = "Created on",
-                                value = $"{zone.CreatedOn.Substring(0, zone.CreatedOn.IndexOf('T'))} @ {zone.CreatedOn.Substring(zone.CreatedOn.IndexOf('T')+1, 8)} (UTC)"
-                            },
-                            new {
-                                key = "Last Modified",
-                                value = $"{zone.LastModified.Substring(0, zone.LastModified.IndexOf('T'))} @ {zone.LastModified.Substring(zone.LastModified.IndexOf('T')+1, 8)} (UTC)"
-                            },
-                            new {
-                                key = "Owner",
-                                value = zone.Account.Name
-                            },
-                            new {
-                                key = "Plan",
-                                value = "" + zone.Plan.Name + " (" + zone.Plan.Currency + string.Format("{0:N2}", zone.Plan.Price) +")"
-                            },
-                            new {
-                                key = "Name Servers",
-                                value = string.Join(", ", zone.NameServers)
-                            }
-                        };
-                        var replyCard = new {
-                            title = "DNS Result",
-                            description = zone.Name,
-                            sender = "https://assets.snow562.com/images/projects/locust.png",
-                            viewUrl = $"https://dash.cloudflare.com/{zone.Account.Id}/{zone.Name}",
-                            properties = prop
-                        };
-                        string cardJson = template.Expand(replyCard);
-                        var attach = new Attachment
-                        {
-                            ContentType = "application/vnd.microsoft.card.adaptive",
-                            Content = JsonConvert.DeserializeObject(cardJson),
-                        };
+                var prop = new[] {
+                    new {
+                        key = "URL",
+                        value = "" + zone.Name + " (" + zone.Status + ") (" + (zone.Paused == "false" ?  "not p" : "p") + "aused)"
+                    },
+                    new {
+                        key = "Created on",
+                        value = $"{zone.CreatedOn.Substring(0, zone.CreatedOn.IndexOf('T'))} @ {zone.CreatedOn.Substring(zone.CreatedOn.IndexOf('T')+1, 8)} (UTC)"
+                    },
+                    new {
+                        key = "Last Modified",
+                        value = $"{zone.LastModified.Substring(0, zone.LastModified.IndexOf('T'))} @ {zone.LastModified.Substring(zone.LastModified.IndexOf('T')+1, 8)} (UTC)"
+                    },
+                    new {
+                        key = "Owner",
+                        value = zone.Account.Name
+                    },
+                    new {
+                        key = "Plan",
+                        value = "" + zone.Plan.Name + " (" + zone.Plan.Currency + string.Format("{0:N2}", zone.Plan.Price) +")"
+                    },
+                    new {
+                        key = "Name Servers",
+                        value = string.Join(", ", zone.NameServers)
+                    }
+                };
+                var replyCard = new {
+                    title = "DNS Result",
+                    description = zone.Name,
+                    sender = "https://assets.snow562.com/images/projects/locust.png",
+                    viewUrl = $"https://dash.cloudflare.com/{zone.Account.Id}/{zone.Name}",
+                    settingsMsg = "zone settings " + zoneID,
+                    properties = prop
+                };
+                string cardJson = template.Expand(replyCard);
+                var attach = new Attachment
+                {
+                    ContentType = "application/vnd.microsoft.card.adaptive",
+                    Content = JsonConvert.DeserializeObject(cardJson),
+                };
 
-                        // Send output
-                        await turnContext.SendActivityAsync(MessageFactory.Attachment(attach), cancellationToken);
+                // Send output
+                await turnContext.SendActivityAsync(MessageFactory.Attachment(attach), cancellationToken);
             } else {
                 await turnContext.SendActivityAsync(MessageFactory.Text("An unknown exception occured."), cancellationToken);
             }
         }
 
+        /// <summary>
+        /// Returns the settings of a specific "zone" owned by a user
+        /// </summary>
+        /// <param name="zoneID"></param>
+        /// <param name="turnContext"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        public static async Task settings(String zoneID, ITurnContext<IMessageActivity> turnContext, CancellationToken cancellationToken)
+        {
+            await turnContext.SendActivityAsync(MessageFactory.Text("Settings for " + zoneID), cancellationToken);
+        }
     }
 }

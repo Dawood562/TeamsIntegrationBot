@@ -51,8 +51,14 @@ namespace Microsoft.BotBuilderSamples.Bots
         protected override async Task OnMessageActivityAsync(ITurnContext<IMessageActivity> turnContext, CancellationToken cancellationToken)
         {
             turnContext.Activity.RemoveRecipientMention();
-            var text = turnContext.Activity.Text.Trim().ToLower();
-
+            var text = "";
+            try {
+                text = turnContext.Activity.Text.Trim().ToLower();
+                // If there is no text (i.e. they are responding using a button on a card)
+            } catch (System.NullReferenceException e) {
+                text = turnContext.Activity.Value.ToString();
+                Console.WriteLine(e);
+            }
             if (text.Contains("mention me"))
                 await MentionAdaptiveCardActivityAsync(turnContext, cancellationToken);
             else if (text.Contains("mention"))
