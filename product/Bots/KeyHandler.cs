@@ -32,15 +32,12 @@ namespace KeyHandler {
         /// <param name="plainText">The string to encrypt (M).</param>
         /// <returns>Encoded IV+Ciphertext or empty string on failure.</returns>
         public static string encrypt(string M) {
-            Console.WriteLine("----------------------------------------");
-            Console.WriteLine(enKey);
-            enKey = "WM7TfPXSH0Msxpznp/ETiMu8CJJT7WA6MgmIXNxorrI=";
-
             // Cannot encrypt a null or empty string
             if (string.IsNullOrEmpty(M)) {
                 return "";
             }
 
+            // Initialise variables
             byte[] ciphertextBytes;
             byte[] iv;
 
@@ -94,10 +91,6 @@ namespace KeyHandler {
         /// <param name="plainText">The string to decrypt (C).</param>
         /// <returns>UTF-8 plaintext or empty string on failure.</returns>
         public static string decrypt(string C) {
-            Console.WriteLine("----------------------------------------");
-            Console.WriteLine(enKey);
-            enKey = "WM7TfPXSH0Msxpznp/ETiMu8CJJT7WA6MgmIXNxorrI=";
-
             // Cannot decrypt a null or empty string
             if (string.IsNullOrEmpty(C)) {
                 Console.WriteLine("Error: Ciphertext is null or empty.");
