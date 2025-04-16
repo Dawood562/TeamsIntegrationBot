@@ -16,6 +16,20 @@ public class ZoneInfoResponse
     public Zone Result {get; set; }
 }
 
+public class ZoneSettingsResponses
+{
+    public List<ZoneSettingsResponse> Result { get; set; }
+}
+
+public class ZoneSettingsResponse
+{
+    public string Id { get; set; }
+    public object? Value { get; set; }
+    [JsonProperty(PropertyName = "modified_on")]
+    public string? LastModified { get; set; }
+    public bool Editable { get; set; }
+}
+
 // Result info object
 public class ResultInfo
 {

@@ -20,6 +20,7 @@ using Newtonsoft.Json;
 using Microsoft.Bot.Builder.Integration.AspNet.Core;
 using System.Collections.Concurrent;
 using System.Collections;
+using KeyHandler;
 
 namespace ZoneManager {
     public class ZoneManager {
@@ -32,12 +33,12 @@ namespace ZoneManager {
         /// <param name="cancellationToken"></param>
         /// <returns></returns>
         public static async Task locust(String input, ITurnContext<IMessageActivity> turnContext, CancellationToken cancellationToken) {
-            if (input.Contains("list"))
+            if (input.ToLower().Contains("list"))
                 await list(turnContext, cancellationToken);
-            else if (input.Contains("info"))
+            else if (input.ToLower().Contains("info"))
                 await info(input.Substring("zone info ".Length), turnContext, cancellationToken);
-            else if (input.Contains("settings"))
-                await settings(input.Substring(input.IndexOf("settings")+"settings \"".Length, 31), turnContext, cancellationToken);
+            else if (input.ToLower().Contains("settings"))
+                await settings(input.Substring(input.IndexOf("settings")+"settings ".Length, 32), turnContext, cancellationToken);
             else
                 await turnContext.SendActivityAsync("An unknown exception occured.");
         }
@@ -52,8 +53,11 @@ namespace ZoneManager {
         {
             ZoneListResponse result = null;
             // Get environment auth token
-            string authorizationToken = Environment.GetEnvironmentVariable("SchisToken_Cloudflare");            
-            
+            string authorizationToken = KeyHandler.KeyHandler.getUserKey(turnContext.Activity.From.Id);
+            if (authorizationToken == null) {
+                await turnContext.SendActivityAsync(MessageFactory.Text($"Error: You have not set up your authorization token. Please use `token <insert token here>` to set it up!"), cancellationToken);
+            }
+
             // Get list of domains
             string url = "https://api.cloudflare.com/client/v4/zones";
             using (HttpClient client = new HttpClient())
@@ -122,7 +126,6 @@ namespace ZoneManager {
         public static async Task info(String zoneID, ITurnContext<IMessageActivity> turnContext, CancellationToken cancellationToken)
         {
             string url = "https://api.cloudflare.com/client/v4/zones/"+zoneID;
-            Console.WriteLine(url);
             string authorizationToken = Environment.GetEnvironmentVariable("SchisToken_Cloudflare");
             ZoneInfoResponse result = null;
             using (HttpClient client = new HttpClient())
@@ -220,7 +223,44 @@ namespace ZoneManager {
         /// <returns></returns>
         public static async Task settings(String zoneID, ITurnContext<IMessageActivity> turnContext, CancellationToken cancellationToken)
         {
-            await turnContext.SendActivityAsync(MessageFactory.Text("Settings for " + zoneID), cancellationToken);
+            string url = "https://api.cloudflare.com/client/v4/zones/"+zoneID+"/settings";
+            string authorizationToken = Environment.GetEnvironmentVariable("SchisToken_Cloudflare");
+            ZoneSettingsResponses result = null;
+            using (HttpClient client = new HttpClient())
+            {
+                try
+                {
+                    // Set the authorization header
+                    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", authorizationToken);
+
+                    // Perform the GET request
+                    HttpResponseMessage response = await client.GetAsync(url);
+                    if (response.IsSuccessStatusCode)
+                    {
+                        // Read the response content
+                        var responseData = await response.Content.ReadAsStringAsync();
+
+                        // Deserialize JSON response into a predefined class to be able to access the information
+                        result = JsonConvert.DeserializeObject<ZoneSettingsResponses>(responseData);
+                    } else {
+                        // Inform user of the error - this is related to Cloudflare so is unlikely to be my fault, and even if it is it will provide me with an adequate description to fix it.
+                        await turnContext.SendActivityAsync(MessageFactory.Text($"Error: \"{response.StatusCode}\" - {response.ReasonPhrase}"), cancellationToken);
+                    }
+                }
+                // If an error occurs, such as if the data format changes and I have not updated my model to match this
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Exception: {ex.Message}");
+                    await turnContext.SendActivityAsync(MessageFactory.Text("An unknown exception occured."), cancellationToken);
+                }
+            }
+
+            // If a valid response was returned
+            if (result != null) {
+                await turnContext.SendActivityAsync(MessageFactory.Text("Settings for " + zoneID), cancellationToken);
+            } else {
+                await turnContext.SendActivityAsync(MessageFactory.Text("No valid response returned. " + zoneID), cancellationToken);
+            }
         }
     }
 }

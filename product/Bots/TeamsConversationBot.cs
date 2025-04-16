@@ -24,6 +24,7 @@ using Microsoft.Bot.Builder.Integration.AspNet.Core;
 using System.Collections.Concurrent;
 using System.Collections;
 using ZoneManager;
+using KeyHandler;
 
 
 
@@ -53,7 +54,7 @@ namespace Microsoft.BotBuilderSamples.Bots
             turnContext.Activity.RemoveRecipientMention();
             var text = "";
             try {
-                text = turnContext.Activity.Text.Trim().ToLower();
+                text = turnContext.Activity.Text.Trim();
                 // If there is no text (i.e. they are responding using a button on a card)
             } catch (System.NullReferenceException e) {
                 text = turnContext.Activity.Value.ToString();
@@ -61,26 +62,34 @@ namespace Microsoft.BotBuilderSamples.Bots
             }
             if (text.Contains("mention me"))
                 await MentionAdaptiveCardActivityAsync(turnContext, cancellationToken);
-            else if (text.Contains("mention"))
+            else if (text.ToLower().Contains("mention"))
                 await MentionActivityAsync(turnContext, cancellationToken);
-            else if (text.Contains("who"))
+            else if (text.ToLower().Contains("who"))
                 await GetSingleMemberAsync(turnContext, cancellationToken);
-            else if (text.Contains("update"))
+            else if (text.ToLower().Contains("update"))
                 await CardActivityAsync(turnContext, true, cancellationToken);
-            else if (text.Contains("aadid"))
+            else if (text.ToLower().Contains("aadid"))
                 await MessageAllMembersAsync(turnContext, cancellationToken, true);
-            else if (text.Contains("message"))
+            else if (text.ToLower().Contains("message"))
                 await MessageAllMembersAsync(turnContext, cancellationToken, false);
-            else if (text.Contains("immersivereader"))
+            else if (text.ToLower().Contains("immersivereader"))
                 await SendImmersiveReaderCardAsync(turnContext, cancellationToken);
-            else if (text.Contains("delete"))
+            else if (text.ToLower().Contains("delete"))
                 await DeleteCardActivityAsync(turnContext, cancellationToken);
-            else if (text.Contains("check"))
+            else if (text.ToLower().Contains("check"))
                 await CheckReadUserCount(turnContext, cancellationToken);
-            else if (text.Contains("reset"))
+            else if (text.ToLower().Contains("reset"))
                 await ResetReadUserCount(turnContext, cancellationToken);
-            else if (text.Contains("zone"))
+            else if (text.ToLower().Contains("zone"))
                 await ZoneManager.ZoneManager.locust(text, turnContext, cancellationToken);
+            else if (text.ToLower().Contains("token")) {
+                bool result = KeyHandler.KeyHandler.saveUserKey(turnContext.Activity.From.Id, text.Substring("token ".Length));
+                if (result) {
+                    await turnContext.SendActivityAsync(MessageFactory.Text($"Authorization token successfully set up!"), cancellationToken);
+                } else {
+                    await turnContext.SendActivityAsync(MessageFactory.Text($"There was an error setting up your authorisation token. Ask for help from the bot administrator."), cancellationToken);
+                }
+            }
             else
                 await CardActivityAsync(turnContext, false, cancellationToken);
         }
