@@ -1,20 +1,65 @@
+using Microsoft.Data.Sqlite;
 using System;
+using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
 using System.IO;
 using System.Linq;
 
 namespace KeyHandler {
+
+
+    // Data model resembling the data stored in the database
+    public class Keys {
+        public string userId { get; set; }
+        public string enToken { get; set; }
+    }
+
     public class KeyHandler {
-        private string dbPath = "./Database/";
+        private static string dbPath = "./Database/keys.db";
         private static string enKey = Environment.GetEnvironmentVariable("SchistoKey");
 
-        public string getUserKey(string userID) {
+        public static string getUserKey(string userID) {
             string userKey = "";
 
+            try {
+                // Use 'using' to ensure the connection is disposed correctly
+                using (var connection = new SqliteConnection("Data Source="+dbPath)) {
+                    connection.Open();
 
+                    // Getting the key associated with the user's ID
+                    string query = "SELECT enToken FROM keys WHERE userID=@userID;";
 
-            return userKey;
+                    using (var command = new SqliteCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@userID", userID);
+                        using (var reader = command.ExecuteReader())
+                        {
+                            // Check if a result was returned
+                            if (reader.Read()) {
+                                // If a result was returned, decrypt it
+                                string enToken = reader.GetString(0);
+                                userKey = decrypt(enToken);
+                                return userKey;
+                            } else {
+                                return null;
+                            }
+                        }
+                    }
+
+                    connection.Close();
+                }
+            } catch (FileNotFoundException) {
+                Console.WriteLine($"ERROR: Database file not found at '{dbPath}'.");
+                Console.WriteLine("Ensure the file exists and 'Copy to Output Directory' is set correctly in its properties.");
+            } catch (SqliteException ex) {
+                Console.WriteLine($"SQLite Error: {ex.Message}");
+                Console.WriteLine($"Error Code: {ex.SqliteErrorCode}");
+
+            } catch (Exception ex) {
+                Console.WriteLine($"An unexpected error occurred: {ex.Message}");
+            }
+            return null;
         }
 
 
@@ -96,6 +141,8 @@ namespace KeyHandler {
                 Console.WriteLine("Error: Ciphertext is null or empty.");
                 return "";
             }
+            Console.WriteLine("--------------------------------");
+            Console.WriteLine("Decryption Key: "+ enKey +"          asd asd");
             string plaintext = "";
 
             byte[] keyBytes;
