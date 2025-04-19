@@ -132,7 +132,13 @@ namespace ZoneManager {
         public static async Task info(String zoneID, ITurnContext<IMessageActivity> turnContext, CancellationToken cancellationToken)
         {
             string url = "https://api.cloudflare.com/client/v4/zones/"+zoneID;
-            string authorizationToken = Environment.GetEnvironmentVariable("SchisToken_Cloudflare");
+            // Get environment auth token
+            string authorizationToken = KeyHandler.KeyHandler.getUserKey(turnContext.Activity.From.Id);
+            // If no auth token is returned, the user has not set up their token
+            if (authorizationToken == null) {
+                await turnContext.SendActivityAsync(MessageFactory.Text($"Error: You have not set up your authorization token. Please use `token <insert token here>` to set it up!"), cancellationToken);
+                return;
+            }
             ZoneInfoResponse result = null;
             using (HttpClient client = new HttpClient())
             {
@@ -230,7 +236,13 @@ namespace ZoneManager {
         public static async Task settings(String zoneID, ITurnContext<IMessageActivity> turnContext, CancellationToken cancellationToken)
         {
             string url = "https://api.cloudflare.com/client/v4/zones/"+zoneID+"/settings";
-            string authorizationToken = Environment.GetEnvironmentVariable("SchisToken_Cloudflare");
+            // Get environment auth token
+            string authorizationToken = KeyHandler.KeyHandler.getUserKey(turnContext.Activity.From.Id);
+            // If no auth token is returned, the user has not set up their token
+            if (authorizationToken == null) {
+                await turnContext.SendActivityAsync(MessageFactory.Text($"Error: You have not set up your authorization token. Please use `token <insert token here>` to set it up!"), cancellationToken);
+                return;
+            }
             ZoneSettingsResponses result = null;
             using (HttpClient client = new HttpClient())
             {
