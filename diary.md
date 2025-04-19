@@ -1,6 +1,27 @@
 # Diary
 This is a log of what I have done regarding this project, including time spent day-to-day by estimating the beginning and end times of my work.
 
+
+| Date                    | Times           | Description                                                                        |
+| ----------------------- | --------------- | ---------------------------------------------------------------------------------- |
+| Saturday<br>19/04/2025  | **1236 - 1418** | Cleaning git repository. Working on Report. Fixing codebase.                       |
+| Friday<br>18/04/2025    | **1015 - 1232** | Working on Report.                                                                 |
+| Thursday<br>17/04/2025  | **1446 - 1630** | Working on Report.                                                                 |
+| Wednesday<br>16/04/2025 | **1309 - 2011** | Working on Report. Implemented encrypted data store for user-submitted API tokens. |
+| Tuesday<br>15/04/2025   | **1543 - 1613** | Working on Report.                                                                 |
+
+## Week 25
+| Date                  | Times           | Description |
+| --------------------- | --------------- | ----------- |
+| Tuesday<br>11/03/2025 | **2215 - 2330** | Report.     |
+
+## Week 24
+| Date                    | Times                              | Description                                                                                         |
+| ----------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Thursday<br>06/03/2025  | **2151 - 2215**                    | Worked on getting settings working and set up class. Thought about how to implement it effectively. |
+| Wednesday<br>05/03/2025 | **1253 - 1310**                    | Fixed issues with messageBack not working for zone info.                                            |
+| Monday<br>03/03/2025    | **0907 - 1057**<br>**1253 - 1405** | Implemented proper `zone list` and `zone info` functionality.                                       |
+
 ## Week 23
 | Date                 | Times                              | Description                                                 |
 | -------------------- | ---------------------------------- | ----------------------------------------------------------- |
