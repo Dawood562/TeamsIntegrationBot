@@ -54,8 +54,10 @@ namespace ZoneManager {
             ZoneListResponse result = null;
             // Get environment auth token
             string authorizationToken = KeyHandler.KeyHandler.getUserKey(turnContext.Activity.From.Id);
+            // If no auth token is returned, the user has not set up their token
             if (authorizationToken == null) {
                 await turnContext.SendActivityAsync(MessageFactory.Text($"Error: You have not set up your authorization token. Please use `token <insert token here>` to set it up!"), cancellationToken);
+                return;
             }
 
             // Get list of domains
@@ -98,16 +100,20 @@ namespace ZoneManager {
                 List<Zone> zones = result.Result;
                 // For loop - create buttons
                 for (int i = 0; i < (result.ResultInfo.Count > 15 ? 15 : zones.Count); i++) {
-                    buttons.Add(new CardAction {Type = ActionTypes.MessageBack, Title = zones[i].Name, Text = "zone info " + zones[i].Id});
+                    buttons.Add(new CardAction {
+                        Type = ActionTypes.MessageBack,
+                        Title = zones[i].Name,
+                        Text = "zone info " + zones[i].Id
+                        });
                 }
                 // Send card
 
                 var card = new HeroCard
                 {
+                    Title = "DNS Results",
+                    Subtitle = zones.Count.ToString() + " results found.",
                     Buttons = buttons
                 };
-                card.Title = "DNS Results";
-                card.Subtitle = zones.Count.ToString() + " results found.";
                 var activity = MessageFactory.Attachment(card.ToAttachment());
 
                 await turnContext.SendActivityAsync(activity, cancellationToken);
@@ -257,9 +263,32 @@ namespace ZoneManager {
 
             // If a valid response was returned
             if (result != null) {
-                await turnContext.SendActivityAsync(MessageFactory.Text("Settings for " + zoneID), cancellationToken);
+                // Filter through the settings for ones that can be edited
+                List<ZoneSettingsResponse> editableSettings = result.Result.Where(setting => setting.Editable).ToList();
+                // Formulate a response
+                string toSend = "";
+                foreach (ZoneSettingsResponse setting in editableSettings) {
+                    toSend += setting.Id + ", ";
+                }
+
+                List<CardAction> buttons = new List<CardAction>();
+                foreach (ZoneSettingsResponse setting in editableSettings) {
+                    buttons.Add(new CardAction {
+                        Type = ActionTypes.MessageBack,
+                        Title = setting.Id,
+                        Text = "zone setting " + zoneID + " " + setting.Id
+                    });
+                }
+
+                var card = new HeroCard {
+                    Title = "Editable settings for the domain:",
+                    Buttons = buttons
+                };
+
+                var activity = MessageFactory.Attachment(card.ToAttachment());
+                await turnContext.SendActivityAsync(activity, cancellationToken);
             } else {
-                await turnContext.SendActivityAsync(MessageFactory.Text("No valid response returned. " + zoneID), cancellationToken);
+                await turnContext.SendActivityAsync(MessageFactory.Text("No valid response returned by Cloudflare for zone " + zoneID), cancellationToken);
             }
         }
     }
