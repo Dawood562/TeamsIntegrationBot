@@ -1,1 +1,10 @@
 product/.vs/
+product/bin/
+product/appsettings.json
+product/build
+product/appPackage/build
+product/env/.env.*.user
+product/env/.env.local
+product/appsettings.Development.json
+product/.deployment
+product/TeamsConversationBot.slnLaunch.user
